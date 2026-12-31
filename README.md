@@ -26,7 +26,8 @@ Run one instance only, because rooms live in that server's memory. A restart or 
 
 ## Change the cards
 
-Edit `prompts.js`, one card per line. Each phone remembers the cards it has seen, so new rooms deal unseen
+Edit `prompts.js`, one card per line. A `# flirty` or `# silly` line sets the mood
+for the cards below it. Each phone remembers the cards it has seen, so new rooms deal unseen
 cards first and then the ones seen longest ago.
 
 ## Test

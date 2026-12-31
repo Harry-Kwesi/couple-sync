@@ -1,5 +1,6 @@
 // The deck. "who" cards are answered with a player's name, one card per line.
 // "take" cards are: question | option A | option B.
+// A line like "# flirty" or "# silly" sets the mood for the cards below it, until the next # line.
 // Card ids come from the text, so you can add, remove or reorder lines freely.
 // Editing a card's wording makes it a new card to players who have already seen it.
 const crypto = require('crypto');
@@ -157,6 +158,7 @@ Who buys the most fridge magnets?
 Who would be better at camping?
 Who would last longer on a desert island?
 
+# silly
 Who would survive longer in a zombie apocalypse?
 Who would accidentally join a cult for the free snacks?
 Who would become famous by accident?
@@ -185,6 +187,7 @@ Who would win a dance battle?
 Who would sing karaoke without being asked?
 Who would forget the words to their favourite song?
 
+# everyday
 Who is on their phone more?
 Who has more unread emails?
 Who has more tabs open right now?
@@ -232,6 +235,7 @@ Who will end up with more hobbies in retirement?
 Who will plan our anniversaries ten years from now?
 Who got luckier? (Careful.)
 
+# flirty
 Who is the bigger flirt?
 Who is the bigger tease?
 Who has the better “come here” look?
@@ -274,6 +278,7 @@ Who is thinking about our next reunion in more detail?
 Who is looking especially good today?
 Who is making the first move next time we meet?
 
+# silly
 Who would lose a fight with a goose?
 Who would get stuck in a children's slide?
 Who would get their head stuck in a fence?
@@ -508,6 +513,7 @@ Christmas decorations go up… | November is fine | December only
 New Year's Eve? | Fireworks and crowds | Pyjamas by the TV
 Rainy day? | Film marathon | Walk in the rain
 
+# silly
 Superpower? | Flying | Teleporting to you
 Time travel? | To the past | To the future
 Read minds or be invisible? | Read minds | Be invisible
@@ -534,6 +540,7 @@ Matching pyjamas? | Order them now | Only at Christmas
 Talking to plants? | They need it | They're plants
 Clapping when the plane lands? | Polite | Embarrassing
 
+# flirty
 Better kind of kiss? | Slow and soft | Up against the wall
 Kiss location? | Neck | Lips
 Flirting style? | Cheeky and bold | Shy little smiles
@@ -573,6 +580,7 @@ More tempting? | Eye contact across a room | A hand on my knee
 Sharing a tiny bed? | Perfect excuse | Book a bigger one
 One hour together right now? | Talk and cuddle | Less talking
 
+# silly
 Which would you rather have? | Spaghetti for hair | Sausages for fingers
 Sweat… | Maple syrup | Hot sauce
 Sneeze… | Glitter | Confetti
@@ -615,13 +623,21 @@ Wear for a year? | Clown shoes | A cape
 Swap bodies for a day? | Cause chaos | Have a nap in yours
 `;
 
-const lines = (s) => s.split('\n').map((l) => l.trim()).filter(Boolean);
+function lines(s, make) {
+  let vibe = 'everyday';
+  const cards = [];
+  for (const line of s.split('\n').map((l) => l.trim()).filter(Boolean)) {
+    if (line.startsWith('#')) vibe = line.slice(1).trim();
+    else cards.push({ ...make(line), vibe });
+  }
+  return cards;
+}
 const card = (mode, text, rest) => ({
   id: crypto.createHash('sha1').update(mode + text).digest('hex').slice(0, 6), mode, text, ...rest,
 });
 module.exports = [
-  ...lines(WHO).map((text) => card('who', text)),
-  ...lines(TAKE).map((l) => {
+  ...lines(WHO, (text) => card('who', text)),
+  ...lines(TAKE, (l) => {
     const [text, a, b] = l.split('|').map((s) => s.trim());
     return card('take', text, { a, b });
   }),

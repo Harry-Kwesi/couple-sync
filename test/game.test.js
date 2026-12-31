@@ -121,6 +121,9 @@ test('the deck is well formed', () => {
     if (c.mode === 'take') assert.ok(c.a && c.b && c.a !== c.b && c.a.length <= 40 && c.b.length <= 40, c.text);
     else assert.ok(c.text.startsWith('Who') && !c.text.includes('|'), c.text);
   }
+  for (const vibe of ['flirty', 'silly']) assert.ok(deck.filter((c) => c.vibe === vibe).length >= 10);
+  assert.deepEqual([...new Set(deck.map((c) => c.vibe))].sort(), ['everyday', 'flirty', 'silly']);
+  console.log('flirty', deck.filter((c) => c.vibe === 'flirty').length, 'silly', deck.filter((c) => c.vibe === 'silly').length);
   console.log('cards:', deck.filter((c) => c.mode === 'who').length, 'who,', deck.filter((c) => c.mode === 'take').length, 'take');
 });
 
@@ -140,4 +143,21 @@ test('a new room avoids cards either phone has seen, then reuses the oldest', as
   assert.equal(await deal(who.slice(0, 50), who.slice(50, -1)), who.at(-1));
   for (let i = 0; i < 5; i++) assert.ok(who.indexOf(await deal(who, ['junk', 7, null])) < Math.ceil(who.length / 4));
   await deal('nonsense', { a: 1 });
+});
+
+test('flirty and silly modes deal only their own cards', async () => {
+  const { a, b, both } = await pair();
+  a.send({ type: 'mode', mode: 'flirty' });
+  a.send({ type: 'start' });
+  await both();
+  for (let r = 1; r <= 10; r++) {
+    const vibe = r <= 5 ? 'flirty' : 'silly';
+    if (r === 6) { b.send({ type: 'mode', mode: 'silly' }); await both(); }
+    assert.equal(a.last().card.vibe, vibe);
+    lock(a, 0); lock(b, 0);
+    await both();
+    a.send({ type: 'next', round: r });
+    await both();
+  }
+  assert.equal(a.last().phase, 'done');
 });

@@ -7,7 +7,8 @@ const PROMPTS = require('./prompts');
 
 const ROUNDS = 10;
 const LETTERS = 'BCDFGHJKMNPQRSTVWXZ'; // no vowels or look-alikes
-const MODES = ['mix', 'who', 'take'];
+const MODES = ['mix', 'who', 'take', 'flirty', 'silly'];
+const suits = (card, mode) => mode === 'mix' || card.mode === mode || card.vibe === mode;
 const MAX_ROOMS = 5000;
 const MAX_CUSTOM = 100;
 const IDLE_MS = 6 * 60 * 60 * 1000;
@@ -53,7 +54,7 @@ function newRoom() {
 
 function drawCard(room) {
   if (room.queue.length) return room.queue.shift(); // custom cards jump the line
-  const fits = [...PROMPTS, ...room.custom].filter((c) => room.mode === 'mix' || c.mode === room.mode);
+  const fits = [...PROMPTS, ...room.custom].filter((c) => suits(c, room.mode));
   let pool = fits.filter((c) => !room.used.has(c.id));
   if (!pool.length) {
     // Every card has been seen: reuse from the quarter seen longest ago.
@@ -215,7 +216,7 @@ const inRoom = {
     room.mode = m.mode;
     // Swap the card on the table only if nobody has answered it yet, and never a custom one.
     const c = room.card;
-    if (room.phase === 'choosing' && !c.custom && m.mode !== 'mix' && c.mode !== m.mode &&
+    if (room.phase === 'choosing' && !c.custom && !suits(c, m.mode) &&
         room.players.every((p) => p.choice === null)) {
       room.used.delete(c.id);
       deal(room);

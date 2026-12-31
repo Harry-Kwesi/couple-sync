@@ -8,7 +8,7 @@ const store = (kind) => ({
 });
 const tab = store('sessionStorage'), saved = store('localStorage');
 
-const MODES = [['mix', 'Mix'], ['who', 'Most likely to'], ['take', 'Hot takes']];
+const MODES = [['mix', 'Mix'], ['who', 'Most likely'], ['take', 'Hot takes'], ['flirty', 'Flirty'], ['silly', 'Silly']];
 const YES = ['Same brain, two phones.', 'You two rehearsed this.', 'Distance? What distance?', 'Telepathy confirmed.', 'Kiss the screen. Go on.'];
 const NO = ['Someone is sleeping on the sofa.', 'Discuss. Calmly.', 'One of you is wrong, and you both know who.', 'Bold of you to disagree on record.', 'This will come up again at dinner.'];
 const RANKS = [[90, 'Basically one person'], [70, 'Dangerously in sync'], [50, 'Opposites, attracting nicely'], [30, 'Keeping it spicy'], [0, 'Beautiful, loving chaos']];
@@ -145,7 +145,7 @@ function home(form, code = '') {
 const inviteUrl = () => `${location.origin}/?room=${state.code}`;
 const partner = () => state.players[1 - state.you];
 const answer = (card, c) => (card.mode === 'who' ? state.players[c].name : c ? card.b : card.a);
-const modeToggle = () => `<div class="seg" role="radiogroup" aria-label="Card type">${MODES.map(([v, t]) =>
+const modeToggle = () => `<div class="seg" role="radiogroup" aria-label="Which cards to play">${MODES.map(([v, t]) =>
   `<label><input type="radio" name="mode" value="${v}"><span>${t}</span></label>`).join('')}</div>`;
 const foot = '<div class="foot"><button class="link" data-do="add">Add a card</button><button class="link" data-do="leave">Leave</button></div>';
 const promptCard = (mini) => {
