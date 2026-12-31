@@ -111,3 +111,33 @@ test('joining rules and rejoining mid-game', async () => {
   await a.sync(); await c.sync();
   assert.equal(c.last().phase, 'reveal');
 });
+
+test('the deck is well formed', () => {
+  const deck = require('../prompts');
+  assert.equal(new Set(deck.map((c) => c.id)).size, deck.length);
+  assert.equal(new Set(deck.map((c) => c.text.toLowerCase())).size, deck.length);
+  for (const c of deck) {
+    assert.ok(c.text.length <= 120, c.text);
+    if (c.mode === 'take') assert.ok(c.a && c.b && c.a !== c.b && c.a.length <= 40 && c.b.length <= 40, c.text);
+    else assert.ok(c.text.startsWith('Who') && !c.text.includes('|'), c.text);
+  }
+  console.log('cards:', deck.filter((c) => c.mode === 'who').length, 'who,', deck.filter((c) => c.mode === 'take').length, 'take');
+});
+
+test('a new room avoids cards either phone has seen, then reuses the oldest', async () => {
+  const who = require('../prompts').filter((c) => c.mode === 'who').map((c) => c.id);
+  const deal = async (seenA, seenB) => {
+    const a = await client(), b = await client();
+    a.send({ type: 'create', name: 'Sam', seen: seenA });
+    await a.sync();
+    b.send({ type: 'join', name: 'Alex', code: a.last().code, seen: seenB });
+    await b.sync();
+    a.send({ type: 'mode', mode: 'who' });
+    a.send({ type: 'start' });
+    await a.sync();
+    return a.last().card.id;
+  };
+  assert.equal(await deal(who.slice(0, 50), who.slice(50, -1)), who.at(-1));
+  for (let i = 0; i < 5; i++) assert.ok(who.indexOf(await deal(who, ['junk', 7, null])) < Math.ceil(who.length / 4));
+  await deal('nonsense', { a: 1 });
+});

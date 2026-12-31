@@ -16,6 +16,7 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 
 const rooms = new Map();
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+const BUILTIN = new Set(PROMPTS.map((c) => c.id));
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const online = (p) => !!p.ws;
 
@@ -53,17 +54,32 @@ function newRoom() {
 function drawCard(room) {
   if (room.queue.length) return room.queue.shift(); // custom cards jump the line
   const fits = [...PROMPTS, ...room.custom].filter((c) => room.mode === 'mix' || c.mode === room.mode);
-  let fresh = fits.filter((c) => !room.used.has(c.id));
-  if (!fresh.length) {
-    fits.forEach((c) => room.used.delete(c.id));
-    fresh = fits;
+  let pool = fits.filter((c) => !room.used.has(c.id));
+  if (!pool.length) {
+    // Every card has been seen: reuse from the quarter seen longest ago.
+    const order = [...room.used];
+    pool = fits.sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id)).slice(0, Math.ceil(fits.length / 4));
   }
-  return fresh[crypto.randomInt(fresh.length)];
+  return pool[crypto.randomInt(pool.length)];
+}
+
+// `used` is ordered from longest ago to most recent.
+function markUsed(room, id) {
+  room.used.delete(id);
+  room.used.add(id);
+}
+
+// Phones remember the cards they've seen, so a new room doesn't start the deck over.
+function mergeSeen(room, seen) {
+  if (!Array.isArray(seen)) return;
+  const live = [...room.used];
+  seen.slice(-BUILTIN.size).forEach((id) => BUILTIN.has(id) && markUsed(room, id));
+  if (room.phase !== 'lobby') live.forEach((id) => markUsed(room, id));
 }
 
 function deal(room) {
   room.card = drawCard(room);
-  room.used.add(room.card.id);
+  markUsed(room, room.card.id);
   room.players.forEach((p) => (p.choice = null));
   room.phase = 'choosing';
 }
@@ -124,6 +140,7 @@ const actions = {
     if (rooms.size >= MAX_ROOMS) return fail(ws, 'All tables are taken. Try again in a bit.');
     const room = newRoom();
     room.players.push(makePlayer(name));
+    mergeSeen(room, m.seen);
     seat(ws, room, room.players[0]);
   },
   join(ws, m) {
@@ -140,11 +157,13 @@ const actions = {
     if (room.players.length < 2) {
       const p = makePlayer(name);
       room.players.push(p);
+      mergeSeen(room, m.seen);
       return seat(ws, room, p);
     }
     const empty = room.players.findIndex((p) => !online(p));
     if (room.phase === 'lobby' && empty >= 0) {
       room.players[empty] = makePlayer(name);
+      mergeSeen(room, m.seen);
       return seat(ws, room, room.players[empty]);
     }
     fail(ws, empty >= 0 ? 'To get back into this game, use the same name as before.' : 'That room already has two players.');
@@ -221,7 +240,7 @@ const inRoom = {
 };
 
 // ---------- sockets ----------
-const wss = new WebSocketServer({ server, maxPayload: 4096 });
+const wss = new WebSocketServer({ server, maxPayload: 32768 });
 wss.on('connection', (ws) => {
   ws.alive = true;
   ws.on('pong', () => (ws.alive = true));

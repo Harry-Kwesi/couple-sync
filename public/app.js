@@ -35,6 +35,13 @@ function mascot(i, mood = 'calm') {
     <g fill="#2b1512">${eyes}<path d="M54 73h12q-1 6-6 6t-6-6z"/>${mouth}</g></svg>`;
 }
 
+// Cards this phone has seen, oldest first, so new rooms can avoid them.
+const seenCards = () => { try { const s = JSON.parse(saved.get('cs-seen')); return Array.isArray(s) ? s : []; } catch { return []; } };
+function remember(card) {
+  if (card.custom) return;
+  saved.set('cs-seen', JSON.stringify([...seenCards().filter((id) => id !== card.id), card.id].slice(-1000)));
+}
+
 // ---------- connection ----------
 let ws, state = null, retry = 0, retryTimer, lastSeen = 0, pending = null;
 const session = () => { try { return JSON.parse(tab.get('cs')); } catch { return null; } };
@@ -189,7 +196,7 @@ function render() {
   const key = [state.phase, state.round, state.card?.id, lobbyKey].join('|');
   if (key !== shown) {
     // Rebuild only when the screen really changes, so small updates never replay animations.
-    if (state.phase === 'choosing') pick = null;
+    if (state.phase === 'choosing') { pick = null; remember(state.card); }
     const before = shown;
     shown = key;
     app.className = state.phase;
@@ -281,7 +288,7 @@ app.addEventListener('submit', (e) => {
   $('#form-error').textContent = problem;
   if (problem) return;
   saved.set('cs-name', name);
-  send({ type: e.target.id, name, code });
+  send({ type: e.target.id, name, code, seen: seenCards() });
 });
 function syncKind() { $('#add-options').hidden = $('#add-form').kind.value !== 'take'; }
 $('#add-form').addEventListener('change', syncKind);

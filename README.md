@@ -26,7 +26,8 @@ Run one instance only, because rooms live in that server's memory. A restart or 
 
 ## Change the cards
 
-Edit `prompts.js`. Keep at least 10 cards per mode so a single-mode game has no repeats.
+Edit `prompts.js`, one card per line. Each phone remembers the cards it has seen, so new rooms deal unseen
+cards first and then the ones seen longest ago.
 
 ## Test
 
