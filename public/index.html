@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Couple Sync</title>
+<meta name="description" content="A card game for two people on two phones. Answer in secret, then see if you match.">
+<meta property="og:title" content="Come play Couple Sync with me">
+<meta property="og:description" content="Ten cards, two phones, one question: how in sync are we?">
+<meta name="theme-color" content="#0d5a5e">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="offline" role="status" hidden>Reconnecting…</div>
+<main id="app"></main>
+<div id="confetti" aria-hidden="true"></div>
+<p id="toast" role="status"></p>
+
+<dialog id="add" aria-labelledby="add-title">
+  <form id="add-form">
+    <h2 id="add-title">Write your own card</h2>
+    <div class="seg" role="radiogroup" aria-label="Card type">
+      <label><input type="radio" name="kind" value="who" checked><span>Most likely to</span></label>
+      <label><input type="radio" name="kind" value="take"><span>Either-or</span></label>
+    </div>
+    <label for="add-text">Prompt</label>
+    <textarea id="add-text" rows="3" maxlength="120" placeholder="Who's most likely to burn toast?"></textarea>
+    <div id="add-options" hidden>
+      <div><label for="add-a">Option A</label><input id="add-a" maxlength="40" autocomplete="off"></div>
+      <div><label for="add-b">Option B</label><input id="add-b" maxlength="40" autocomplete="off"></div>
+    </div>
+    <p class="error" id="add-error" role="alert"></p>
+    <div class="row"><button type="button" class="quiet" id="add-cancel">Cancel</button><button class="go">Add to deck</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
