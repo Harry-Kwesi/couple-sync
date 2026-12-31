@@ -231,6 +231,91 @@ Who will tell the same story over and over when we're old?
 Who will end up with more hobbies in retirement?
 Who will plan our anniversaries ten years from now?
 Who got luckier? (Careful.)
+
+Who is the bigger flirt?
+Who is the bigger tease?
+Who has the better “come here” look?
+Who has the more dangerous smile?
+Who goes weak at the knees first?
+Who loses their train of thought when the other walks in?
+Who is more likely to pull the other in by the collar?
+Who is more likely to turn a quick kiss into a long one?
+Who would break first in a “no kissing” challenge?
+Who is the better kisser? (Choose wisely.)
+Who leaned in first for our first kiss?
+Who gives the best neck kisses?
+Who gives the better massages?
+Who asks for a massage, then never returns the favour?
+Who has the better bedroom voice?
+Who looks better just out of the shower?
+Who looks better in the other's shirt?
+Who looks better half asleep with messy hair?
+Who checks the other out more?
+Who gets caught staring more often?
+Who sends the riskier texts?
+Who has to hide their phone screen in public because of the other?
+Who gets flustered by one well-timed wink?
+Who would make the other blush in front of their family?
+Who whispers something cheeky at the worst possible time?
+Who is more likely to start a game of footsie under the table?
+Who says “five more minutes” in bed and doesn't mean sleeping?
+Who is harder to get out of bed when we're together?
+Who would cancel our dinner booking to stay in?
+Who takes longer to say goodnight at the door?
+Who dresses up just to get a reaction?
+Who pretends not to notice when they're being flirted with?
+Who has the better chat-up lines?
+Who would fall for the other's worst chat-up line anyway?
+Who gets jealous, but makes it cute?
+Who is more ticklish?
+Who would win at strip poker?
+Who misses the other's kisses more right now?
+Who is thinking about our next reunion in more detail?
+Who is looking especially good today?
+Who is making the first move next time we meet?
+
+Who would lose a fight with a goose?
+Who would get stuck in a children's slide?
+Who would get their head stuck in a fence?
+Who would apologise to a chair after bumping into it?
+Who would push a door marked “pull” three times?
+Who would walk into a glass door with full confidence?
+Who would be outsmarted by a toddler?
+Who would lose an argument with a satnav?
+Who would try to pay with a library card?
+Who would put their phone in the fridge and the milk in their pocket?
+Who would look for their glasses while wearing them?
+Who would name a pet something like Kevin?
+Who would throw a birthday party for the pet?
+Who would have a full conversation with a pigeon?
+Who would bring a raccoon home and call it a cat?
+Who would ride a shopping trolley across the car park?
+Who would eat something off the floor and shout “five-second rule”?
+Who would eat dog food for ten pounds?
+Who would win a hot dog eating contest?
+Who would cry over a cartoon fish?
+Who would clap for themselves after parallel parking?
+Who would practise an award speech in the shower?
+Who would narrate their own life like a nature documentary?
+Who would do an accent all day and refuse to stop?
+Who would laugh so hard that a drink comes out of their nose?
+Who would laugh at their own joke before finishing it?
+Who would blame a fart on the dog, even with no dog?
+Who has the most ridiculous sneeze?
+Who has the worst dance move, and is proudest of it?
+Who makes the weirdest noises for no reason?
+Who would survive one day as a medieval peasant?
+Who would be the first one voted off a pirate ship?
+Who would be a terrible getaway driver?
+Who would accidentally become mayor?
+Who would trust a wizard they just met?
+Who would touch the big red button marked “do not touch”?
+Who would fall for “your shoelace is undone” twice in a row?
+Who would wear pyjamas to an important meeting?
+Who would get banned from a buffet?
+Who would be more smug as a cat?
+Who would make the better potato?
+Who is secretly three ducks in a coat?
 `;
 
 const TAKE = `
@@ -448,6 +533,86 @@ Double denim? | Iconic | Illegal
 Matching pyjamas? | Order them now | Only at Christmas
 Talking to plants? | They need it | They're plants
 Clapping when the plane lands? | Polite | Embarrassing
+
+Better kind of kiss? | Slow and soft | Up against the wall
+Kiss location? | Neck | Lips
+Flirting style? | Cheeky and bold | Shy little smiles
+More attractive? | Confidence | Kindness
+More irresistible? | Your voice | Your smell
+Sleepy voice or laughing voice? | Sleepy voice | Laughing voice
+Best view? | You dressed up | You in my T-shirt
+A risky text while I'm in a meeting? | Yes, ruin my focus | Save it for later
+Flirty message? | Say it outright | Keep me guessing
+Send a cheeky selfie? | Right now | Make me earn it
+First five minutes of our reunion? | Can't stop kissing | Can't stop hugging
+Reunion night? | Dressed up for dinner | Door locked, phones off
+Kissing in the rain? | So romantic | So wet, get inside
+Kissing in the cinema? | Back row, obviously | I paid for this film
+Public affection? | Kiss me anywhere | Hold my hand, tease me later
+Whisper it or write it? | Whisper in my ear | Leave me a note
+Massage? | Giving | Receiving
+Massage swap? | Shoulders | Feet
+Lazy morning together? | Breakfast in bed | Breakfast can wait
+Candles or fairy lights? | Candles | Fairy lights
+Mood music? | Slow R&B | No music, just us
+Silk or cosy cotton? | Silk | Cosy cotton
+Bubble bath for two? | Run the water | One of us gets the tap end
+Slow dance? | Close, no talking | Spin me around
+Being teased? | Keep going | I can't take it
+Truth or dare? | Truth | Dare
+Loser of a bet pays with… | A kiss | A massage
+Strip poker or a pillow fight? | Strip poker | Pillow fight
+Midnight swim together? | Swimsuits on | Swimsuits optional
+Pretend to be strangers at a bar? | I'll buy you a drink | I'd laugh in ten seconds
+Chat-up lines? | The cheesier the better | Just say hello
+Winking? | Works on me | Makes me giggle
+Kiss me when I'm talking too much? | Please do | Let me finish
+Hand on the… | Small of my back | Back of my neck
+Love bites? | Badge of honour | Not where people can see
+More tempting? | Eye contact across a room | A hand on my knee
+Sharing a tiny bed? | Perfect excuse | Book a bigger one
+One hour together right now? | Talk and cuddle | Less talking
+
+Which would you rather have? | Spaghetti for hair | Sausages for fingers
+Sweat… | Maple syrup | Hot sauce
+Sneeze… | Glitter | Confetti
+Would you rather only be able to… | Whisper | Shout
+Walk everywhere… | Like a crab | Like a penguin
+Laugh like… | A goat | A squeaky toy
+Have a tail or tiny antlers? | Tail | Tiny antlers
+Your pet can talk, but it's… | Very rude | Very boring
+Pet of choice? | A tiny elephant | A giant hamster
+Fight for our honour? | One angry goose | Five angry squirrels
+Better butler? | A penguin | An octopus
+Better getaway vehicle? | Shopping trolley | Pedal boat
+Heist outfit? | Moustache disguises | Matching tracksuits
+Our crime duo name? | The Snack Bandits | Kiss and Run
+Our band plays… | Only kazoos | Only triangles
+Our wedding entrance? | On a tractor | On roller skates
+Wedding cake replaced by… | A tower of doughnuts | A tower of chicken nuggets
+Ring bearer? | A dog | An owl
+Our future statue shows us… | Kissing heroically | Arguing over a menu
+Our family motto? | “Are you going to eat that?” | “It was like that already”
+Would you still love me if I was a worm? | Yes, tiny house and all | You'd be a nice pet
+I turn into a frog. You… | Kiss me at once | Take a few photos first
+Replace all doors with… | Slides | Trampolines
+Every chair is… | A beanbag | A saddle
+Bath full of… | Jelly | Custard
+Swim in… | Melted chocolate | Fizzy lemonade
+Eat only one shape forever? | Round food | Square food
+Banana: how do you open it? | From the stalk | From the bottom, like a monkey
+Kit Kat? | Snap the fingers | Bite straight across
+Pizza eaten with… | Hands | A knife and fork
+Is a Pop-Tart a ravioli? | Legally, yes | I need to lie down
+Do fish get thirsty? | Surely | Never
+Do penguins have knees? | Yes | No way
+Moonwalk or the worm? | Moonwalk | The worm
+Bigger threat? | Seagulls | Swans
+Stub your toe or bite your tongue? | Stub my toe | Bite my tongue
+Haunted by… | A polite ghost who tidies | A messy ghost who's fun
+Your theme song plays when you… | Enter a room | Leave a room
+Wear for a year? | Clown shoes | A cape
+Swap bodies for a day? | Cause chaos | Have a nap in yours
 `;
 
 const lines = (s) => s.split('\n').map((l) => l.trim()).filter(Boolean);
